@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
     build: { transpile: ['vuetify'] },
 
-    compatibilityDate: '2026-04-06',
+    compatibilityDate: '2026-07-23',
 
     devtools: { enabled: false },
 
