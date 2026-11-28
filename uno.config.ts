@@ -35,7 +35,15 @@ const breakpoint = Object.fromEntries([
 ]));
 
 export default defineConfig({
-    content: { filesystem: ['**/*.{html,js,ts,jsx,tsx,vue}'] },
+    content: {
+        filesystem: [
+            '**/*.{html,js,ts,jsx,tsx,vue}',
+            '!**/node_modules/**',
+            '!**/.nuxt/**',
+            '!**/.output/**',
+            '!**/dist/**',
+        ],
+    },
     presets: [
         presetWind4(),
         presetAttributify(),
