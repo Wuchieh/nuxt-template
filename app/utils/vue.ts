@@ -11,10 +11,13 @@ function debounceRef<T = any>(value: T, duration: number = 500) {
             },
             set(newValue) {
                 clearTimeout(timeout);
-                timeout = setTimeout(() => {
-                    value = newValue;
-                    trigger();
-                }, duration);
+                timeout = setTimeout(
+                    () => {
+                        value = newValue;
+                        trigger();
+                    },
+                    duration,
+                );
             },
         };
     });
@@ -42,6 +45,7 @@ function useLocalStorageRef<T extends string>(
             } else {
                 localStorage.removeItem(key);
             }
+
             trigger();
         },
     }));
@@ -97,6 +101,7 @@ function useResetRef<T = any>(value: T) {
     const resetRef = () => {
         valueRef.value = cloneDeep(value);
     };
+
     return [
         valueRef,
         resetRef,

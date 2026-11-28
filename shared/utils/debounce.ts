@@ -10,37 +10,39 @@ export function debounceFunc<T extends unknown[]>(
 
     return (...args: T) => {
         clearTimeout(timeout);
-        timeout = setTimeout(() => {
-            func(...args);
-        }, duration);
+        timeout = setTimeout(
+            () => {
+                func(...args);
+            },
+            duration,
+        );
     };
 }
+
 export function debouncePromise<T extends (...args: any[]) => Promise<any>>(apiCall: T) {
     const running = new Map<string, withResolversPromise<ReturnType<T>>>();
 
-    return (...args: Parameters<T>): ReturnType<T> => {
-        return new Promise((resolve, reject) => {
-            const key = MD5(JSON.stringify(args)).toString();
+    return (...args: Parameters<T>): ReturnType<T> => new Promise((resolve, reject) => {
+        const key = MD5(JSON.stringify(args)).toString();
 
-            if (running.has(key)) {
-                running.get(key)!.promise.then(resolve).catch(reject);
-            } else {
-                const promiseWrapper = useWithResolvers<ReturnType<T>>();
+        if (running.has(key)) {
+            running.get(key)!.promise.then(resolve).catch(reject);
+        } else {
+            const promiseWrapper = useWithResolvers<ReturnType<T>>();
 
-                running.set(key, promiseWrapper);
+            running.set(key, promiseWrapper);
 
-                apiCall(...args)
-                    .then((result) => {
-                        running.delete(key);
-                        promiseWrapper.resolve(result as ReturnType<T>);
-                        resolve(result);
-                    })
-                    .catch((error) => {
-                        running.delete(key);
-                        promiseWrapper.reject(error);
-                        reject(error);
-                    });
-            }
-        }) as ReturnType<T>;
-    };
+            apiCall(...args)
+                .then((result) => {
+                    running.delete(key);
+                    promiseWrapper.resolve(result as ReturnType<T>);
+                    resolve(result);
+                })
+                .catch((error) => {
+                    running.delete(key);
+                    promiseWrapper.reject(error);
+                    reject(error);
+                });
+        }
+    }) as ReturnType<T>;
 }

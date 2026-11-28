@@ -20,6 +20,7 @@ export class EventCenter<E extends Record<string, any>> {
         if (!this.listeners[key]) {
             this.listeners[key] = new Set();
         }
+
         this.listeners[key]!.add(listener);
     }
 
@@ -40,8 +41,9 @@ export class EventCenter<E extends Record<string, any>> {
 
     /** 清空所有事件 */
     clearAll() {
-        (Object.keys(this.listeners) as (keyof E)[]).forEach((k) =>
-            this.listeners[k]?.clear(),
+        (Object.keys(this.listeners) as (keyof E)[]).forEach(
+            (k) =>
+                this.listeners[k]?.clear(),
         );
     }
 }
@@ -137,6 +139,7 @@ export function useWithResolvers<T>(): withResolversPromise<T> {
             reject = rej;
             resolve = res;
         });
+
         return {
             promise,
             reject,
