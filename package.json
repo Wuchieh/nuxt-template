@@ -32,16 +32,16 @@
     "@iconify/utils": "^3.1.7",
     "@kikiutils/eslint-config": "^9.3.2",
     "@kikiutils/eslint-plugin-vue": "^10.10.0",
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.11",
     "@unocss/nuxt": "^66.13.0",
     "@unocss/transformer-directives": "^66.13.0",
     "@vue/language-core": "^3.3.14",
     "eslint": "^10.15.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
     "eslint-plugin-format": "^2.0.1",
-    "postcss-nested": "^9.0.1",
     "h3": "2.0.1-rc.25",
     "nitro-cloudflare-dev": "^0.2.2",
+    "postcss-nested": "^9.0.1",
     "postcss-pxtorem": "^6.1.0",
     "sass-embedded": "^1.108.2",
     "tailwind-csstree": "^0.3.3",
@@ -50,6 +50,6 @@
     "unocss": "^66.13.0",
     "vue-eslint-parser": "^10.4.2",
     "vue-tsc": "^3.3.14",
-    "wrangler": "^4.112.0"
+    "wrangler": "^4.168.0"
   }
 }
