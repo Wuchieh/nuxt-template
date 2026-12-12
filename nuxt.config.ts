@@ -1,8 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+    build: { transpile: ['vuetify'] },
+
     compatibilityDate: '2026-07-23',
 
     devtools: { enabled: false },
+
+    // when enabling ssr option you need to disable inlineStyles and maybe devLogs
+    features: {
+        devLogs: false,
+        inlineStyles: false,
+    },
 
     i18n: {
         defaultLocale: 'zh-TW',
@@ -26,6 +34,8 @@ export default defineNuxtConfig({
 
     modules: [
         'nitro-cloudflare-dev',
+        '@nuxt/fonts',
+        'vuetify-nuxt-module',
         '@nuxtjs/i18n',
         '@unocss/nuxt',
         '@pinia/nuxt',
@@ -55,4 +65,21 @@ export default defineNuxtConfig({
     },
 
     unocss: { nuxtLayers: true },
+
+    vite: { ssr: { noExternal: ['vuetify'] } },
+
+    vuetify: {
+        moduleOptions: {
+            ssrClientHints: {
+                prefersColorScheme: true,
+                prefersColorSchemeOptions: { useBrowserThemeOnly: false },
+                prefersReducedMotion: true,
+                reloadOnFirstRequest: false,
+
+                viewportSize: true,
+            },
+
+            styles: { configFile: 'assets/vuetify/settings.scss' },
+        },
+    },
 });

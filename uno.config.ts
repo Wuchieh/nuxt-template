@@ -1,5 +1,4 @@
 import { FileSystemIconLoader } from '@iconify/utils/lib/loader/node-loaders';
-// import transformerCompileClass from '@unocss/transformer-compile-class'; // class 群組化
 import transformerDirectives from '@unocss/transformer-directives';
 import {
     defineConfig,
@@ -7,6 +6,8 @@ import {
     presetIcons,
     presetWind4,
 } from 'unocss';
+// import transformerCompileClass from '@unocss/transformer-compile-class'; // class 群組化
+import { presetVuetify } from 'unocss-preset-vuetify';
 
 const breakpoint = Object.fromEntries([
     {
@@ -44,7 +45,17 @@ export default defineConfig({
             '!**/dist/**',
         ],
     },
+    outputToCssLayers: { cssLayerName: (layer) => layer === 'properties' ? null : `uno-${layer}` },
     presets: [
+        presetVuetify({
+            elevation: 'md2',
+            font: {
+                body: 'Roboto, sans-serif',
+                heading: 'Roboto, sans-serif',
+                mono: '"Roboto Mono", sans-serif',
+            },
+            typography: 'md2',
+        }),
         presetWind4(),
         presetAttributify(),
         presetIcons({
@@ -91,6 +102,22 @@ export default defineConfig({
                 'text-overflow': 'ellipsis',
             }),
         ],
+    ],
+    safelist: [
+        'font-heading',
+        'font-body',
+        'font-mono',
+        ...Array.from({ length: 25 }, (_, i) => `elevation-${i}`),
+        ...[
+            '',
+            '-0',
+            '-sm',
+            '-lg',
+            '-xl',
+            '-pill',
+            '-circle',
+            '-shaped',
+        ].map((suffix) => `rounded${suffix}`),
     ],
     theme: { breakpoint },
     transformers: [

@@ -1,7 +1,9 @@
 <template>
-    <div class="container mx-auto bg-red-900/10 px-2">
-        <slot />
-    </div>
+    <v-app>
+        <v-main>
+            <slot />
+        </v-main>
+    </v-app>
 </template>
 
 <script setup lang="ts">
