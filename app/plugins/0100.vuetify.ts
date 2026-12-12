@@ -4,8 +4,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         'vuetify:before-create',
         (options) => {
             if (import.meta.client) {
-            // eslint-disable-next-line no-console
-                console.log('vuetify:before-create', options);
+                Debug('vuetify:before-create', options);
             }
         },
     );
