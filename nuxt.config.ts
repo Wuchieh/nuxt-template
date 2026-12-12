@@ -29,6 +29,8 @@ export default defineNuxtConfig({
             },
         ],
         strategy: 'prefix_except_default',
+        // 未帶語系前綴的路徑也依偵測到的語系導向，例如 /page -> /en-US/page
+        detectBrowserLanguage: { redirectOn: 'no prefix' },
         vueI18n: './i18n.config.ts',
     },
 
