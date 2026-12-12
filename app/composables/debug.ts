@@ -1,13 +1,13 @@
-/* eslint-disable no-alert */
+/* eslint-disable no-alert -- Debug helpers intentionally use native alert in development. */
 
-function DebugAlert(message?: any) {
+function DebugAlert(message?: unknown) {
     if (!import.meta.dev) return;
     alert(message);
 }
 
-function DebugServer(...args: any[]) {
+function DebugServer(...args: unknown[]) {
     if (!import.meta.dev) return;
-    $fetch(
+    void $fetch(
         '/api/debug',
         {
             body: args,

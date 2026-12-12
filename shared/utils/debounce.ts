@@ -19,8 +19,8 @@ export function debounceFunc<T extends unknown[]>(
     };
 }
 
-export function debouncePromise<T extends (...args: any[]) => Promise<any>>(apiCall: T) {
-    const running = new Map<string, withResolversPromise<ReturnType<T>>>();
+export function debouncePromise<T extends (...args: never[]) => Promise<unknown>>(apiCall: T) {
+    const running = new Map<string, withResolversPromise<Awaited<ReturnType<T>>>>();
 
     return (...args: Parameters<T>): ReturnType<T> => new Promise((resolve, reject) => {
         const key = MD5(JSON.stringify(args)).toString();
@@ -28,17 +28,17 @@ export function debouncePromise<T extends (...args: any[]) => Promise<any>>(apiC
         if (running.has(key)) {
             running.get(key)!.promise.then(resolve).catch(reject);
         } else {
-            const promiseWrapper = useWithResolvers<ReturnType<T>>();
+            const promiseWrapper = useWithResolvers<Awaited<ReturnType<T>>>();
 
             running.set(key, promiseWrapper);
 
             apiCall(...args)
                 .then((result) => {
                     running.delete(key);
-                    promiseWrapper.resolve(result as ReturnType<T>);
+                    promiseWrapper.resolve(result as Awaited<ReturnType<T>>);
                     resolve(result);
                 })
-                .catch((error) => {
+                .catch((error: unknown) => {
                     running.delete(key);
                     promiseWrapper.reject(error);
                     reject(error);
