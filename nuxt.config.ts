@@ -64,6 +64,8 @@ export default defineNuxtConfig({
         },
     },
 
+    typescript: { sharedTsConfig: { include: ['../_cloudflare/**/*.d.ts'] } },
+
     unocss: { nuxtLayers: true },
 
     vite: { ssr: { noExternal: ['vuetify'] } },

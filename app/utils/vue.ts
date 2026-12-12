@@ -1,9 +1,9 @@
 import { cloneDeep } from 'es-toolkit';
 import type { Directive } from 'vue';
 
-function debounceRef<T = any>(value: T, duration: number = 500) {
+function debounceRef<T = unknown>(value: T, duration: number = 500) {
     return customRef<T>((track, trigger) => {
-        let timeout: any;
+        let timeout: NodeJS.Timeout | number;
         return {
             get() {
                 track();
@@ -56,10 +56,9 @@ function useLocalStorageRef<T extends string>(
 
 /**
  * 創建一個長按事件處理器
- * @function useLongTouch
- * @param {(e: MouseEvent) => void} callback - 當長按事件觸發時執行的回調函數
- * @param {number} [touchDuration] - 觸發長按事件所需的持續時間（毫秒），默認為 300ms
- * @returns {object} 返回包含事件處理方法的對象
+ * @param callback - 當長按事件觸發時執行的回調函數
+ * @param [touchDuration] - 觸發長按事件所需的持續時間（毫秒），默認為 300ms
+ * @returns 返回包含事件處理方法的對象
  * @property {Function} onPointerdown - 指針按下事件處理器，用於開始計時
  * @property {Function} onPointerup - 指針抬起事件處理器，用於取消計時
  * @example
@@ -96,7 +95,7 @@ function useLongTouch(callback: (e: MouseEvent) => void, touchDuration: number =
  * resetNum()
  * console.log(num.value) // 0
  */
-function useResetRef<T = any>(value: T) {
+function useResetRef<T = unknown>(value: T) {
     const valueRef = ref(cloneDeep(value));
     const resetRef = () => {
         valueRef.value = cloneDeep(value);
@@ -109,10 +108,10 @@ function useResetRef<T = any>(value: T) {
 }
 
 function vLongTouch(touchDuration: number = 300): Directive {
-    const vLongTouchMap = new WeakMap();
+    const vLongTouchMap = new WeakMap<HTMLElement, ReturnType<typeof useLongTouch>>();
 
     return {
-        mounted(el: HTMLElement, { value }: { value: (e: MouseEvent, ...args: any[]) => void }) {
+        mounted(el: HTMLElement, { value }: { value: (e: MouseEvent) => void }) {
             const base = useLongTouch(value, touchDuration);
             vLongTouchMap.set(el, base);
             el.addEventListener('pointerdown', base.onPointerdown);
@@ -121,6 +120,7 @@ function vLongTouch(touchDuration: number = 300): Directive {
         },
         unmounted(el: HTMLElement) {
             const base = vLongTouchMap.get(el);
+            if (!base) return;
             el.removeEventListener('pointerdown', base.onPointerdown);
             el.removeEventListener('pointerout', base.onPointerout);
             el.removeEventListener('pointerup', base.onPointerup);
