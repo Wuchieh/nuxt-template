@@ -1,16 +1,19 @@
-/* eslint-disable max-classes-per-file */
+/* eslint-disable max-classes-per-file -- Utility module groups small helper classes. */
+
+import { objectValues } from 'ts-extras';
+import type { ValueOf } from 'type-fest';
 
 export interface withResolversPromise<T> {
     promise: Promise<T>;
-    reject: (reason?: any) => void;
+    reject: (reason?: unknown) => void;
     resolve: (value: PromiseLike<T> | T) => void;
 }
 
-export const sleep = (ms: number) => new Promise((resolve) => void setTimeout(resolve, ms));
+export const sleep = async (ms: number) => await new Promise((resolve) => void setTimeout(resolve, ms));
 
 type Listener<T> = (data: T) => void;
 
-export class EventCenter<E extends Record<string, any>> {
+export class EventCenter<E extends object> {
     private listeners: {
         [K in keyof E]?: Set<Listener<E[K]>>
     } = {};
@@ -41,9 +44,8 @@ export class EventCenter<E extends Record<string, any>> {
 
     /** 清空所有事件 */
     clearAll() {
-        (Object.keys(this.listeners) as (keyof E)[]).forEach(
-            (k) =>
-                this.listeners[k]?.clear(),
+        objectValues(this.listeners as Partial<Record<string, Set<Listener<ValueOf<E>>>>>).forEach(
+            (listeners) => listeners?.clear(),
         );
     }
 }
@@ -133,7 +135,7 @@ export function useWithResolvers<T>(): withResolversPromise<T> {
     if (Promise.withResolvers) {
         return Promise.withResolvers<T>();
     } else {
-        let reject = null! as (reason?: any) => void;
+        let reject = null! as (reason?: unknown) => void;
         let resolve = null! as (value: PromiseLike<T> | T) => void;
         const promise = new Promise<T>((res, rej) => {
             reject = rej;
