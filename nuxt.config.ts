@@ -62,6 +62,21 @@ export default defineNuxtConfig({
 
     vuetify: {
         moduleOptions: {
+            // use vuetify default color
+            // cascadeLayers: [
+            //     'uno-theme',
+            //     'uno-base',
+            //     'vuetify-core',
+            //     'vuetify-components',
+            //     'vuetify-overrides',
+            //     'vuetify-utilities',
+            //     'uno-typography',
+            //     'uno-shortcuts',
+            //     'uno-default',
+            //     'uno-utilities',
+            //     'vuetify-final',
+            // ],
+
             ssrClientHints: {
                 prefersColorScheme: true,
                 prefersColorSchemeOptions: { useBrowserThemeOnly: false },
